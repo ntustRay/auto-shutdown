@@ -28,7 +28,7 @@ from ..config import (
     PADDING_MAIN,
     PADDING_SECTION,
     PADDING_WIDGET,
-    CORNER_RADIUS,
+    CONTROL_GAP,
     COLON_BLINK_INTERVAL,
     WEEKDAY_NAMES,
     WEEKDAY_FULL_NAMES,
@@ -222,7 +222,7 @@ class AutoShutdownWindow:
 
         # Time format toggle (centered)
         toggle_container = tk.Frame(inner_frame, bg=COLORS["bg_light"])
-        toggle_container.pack(pady=(0, 16))
+        toggle_container.pack(pady=(0, PADDING_MAIN))
 
         self.format_toggle = PillToggle(
             toggle_container,
@@ -292,12 +292,12 @@ class AutoShutdownWindow:
             fg=COLORS["text_sub"],
             bg=COLORS["bg_light"],
         )
-        time_subtitle.pack(pady=(8, 0))
+        time_subtitle.pack(pady=(CONTROL_GAP, 0))
 
     def _create_weekday_section(self):
         """Create weekday selector with circular buttons"""
         section_frame = tk.Frame(self.main_container, bg=COLORS["surface_light"])
-        section_frame.pack(fill="x", pady=(0, 16))
+        section_frame.pack(fill="x", pady=(0, PADDING_MAIN))
 
         # Header row
         header_row = tk.Frame(section_frame, bg=COLORS["surface_light"])
@@ -342,7 +342,7 @@ class AutoShutdownWindow:
         """Create repeat toggle section with rounded corners"""
         # Outer container
         outer_frame = tk.Frame(self.main_container, bg=COLORS["surface_light"])
-        outer_frame.pack(fill="x", pady=(0, 16))
+        outer_frame.pack(fill="x", pady=(0, PADDING_MAIN))
 
         # Create rounded container using canvas
         repeat_canvas = tk.Canvas(
@@ -478,7 +478,7 @@ class AutoShutdownWindow:
         """Create collapsible help section with rounded border"""
         # Outer container
         outer_frame = tk.Frame(self.main_container, bg=COLORS["surface_light"])
-        outer_frame.pack(fill="x", pady=(0, 16))
+        outer_frame.pack(fill="x", pady=(0, PADDING_MAIN))
 
         # Create rounded container with border using canvas
         help_canvas = tk.Canvas(
@@ -608,12 +608,12 @@ class AutoShutdownWindow:
                 anchor="w",
                 justify="left",
             )
-            tip_label.pack(fill="x", padx=8, pady=2)
+            tip_label.pack(fill="x", padx=CONTROL_GAP, pady=2)
 
     def _create_status_section(self):
         """Create status indicator"""
         status_frame = tk.Frame(self.main_container, bg=COLORS["surface_light"])
-        status_frame.pack(fill="x", pady=(0, 16))
+        status_frame.pack(fill="x", pady=(0, PADDING_MAIN))
 
         self.status_indicator = StatusIndicator(
             status_frame, bg=COLORS["surface_light"]
@@ -623,7 +623,7 @@ class AutoShutdownWindow:
     def _create_action_buttons(self):
         """Create action buttons"""
         buttons_frame = tk.Frame(self.main_container, bg=COLORS["surface_light"])
-        buttons_frame.pack(fill="x", pady=(8, 0))
+        buttons_frame.pack(fill="x", pady=(CONTROL_GAP, 0))
 
         # Primary button - Set shutdown
         self.set_button = ModernButton(

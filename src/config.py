@@ -2,6 +2,14 @@
 自動關機應用程式設定常數
 """
 
+import json
+from pathlib import Path
+
+# Vendored from micro-cues@0.1.0 so Tk works without Node.js or network access.
+_TOKEN_FILE = Path(__file__).parent / "ui" / "vendor" / "micro-cues" / "tokens.json"
+with _TOKEN_FILE.open(encoding="utf-8") as token_file:
+    _UI_TOKENS = json.load(token_file)
+
 # 視窗尺寸
 WINDOW_WIDTH = 420
 WINDOW_HEIGHT = 750
@@ -15,7 +23,8 @@ DEFAULT_REPEAT = True
 
 # UI尺寸
 BUTTON_HEIGHT_LARGE = 48
-BUTTON_HEIGHT_MEDIUM = 40
+BUTTON_HEIGHT_MEDIUM = _UI_TOKENS["control"]["minHeightPx"]
+BUTTON_CORNER_RADIUS = _UI_TOKENS["control"]["radiusPx"]
 BUTTON_HEIGHT_SMALL = 28
 TIME_CANVAS_HEIGHT = 200
 REPEAT_CANVAS_HEIGHT = 72
@@ -23,7 +32,8 @@ HELP_CANVAS_COLLAPSED = 50
 HELP_CANVAS_EXPANDED = 130
 
 # 版面間距
-PADDING_MAIN = 16
+CONTROL_GAP = _UI_TOKENS["layout"]["gapPx"]
+PADDING_MAIN = _UI_TOKENS["layout"]["panelPaddingPx"]
 PADDING_SECTION = 20
 PADDING_WIDGET = 12
 CORNER_RADIUS = 16
