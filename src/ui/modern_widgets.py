@@ -1,5 +1,6 @@
 """Modern custom widgets for the auto shutdown application"""
 import tkinter as tk
+from ..config import BUTTON_CORNER_RADIUS
 from .modern_theme import COLORS, FONTS
 
 
@@ -281,7 +282,7 @@ class ModernButton(tk.Canvas):
 
         text_color = COLORS["text_white"] if self.primary else COLORS["text_main"]
 
-        r = 12
+        r = BUTTON_CORNER_RADIUS
         w, h = self.width, self.height
         y_offset = 2 if self.is_pressed and self.primary else 0
 
